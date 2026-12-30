@@ -209,8 +209,8 @@ main.st #panel>*{max-width:980px}main.st #panel>.row:last-child{position:sticky;
 .stamp{position:absolute;right:14px;top:8px;border:5px solid #c81e2a;color:#c81e2a;border-radius:12px;padding:0 12px;transform:rotate(-12deg);font:700 34px/1.35 "Noto Sans SC",sans-serif;text-align:center;background:#fff8e1cc;animation:stp .35s}.stamp small{display:block;font:700 14px/1.3 "Be Vietnam Pro",sans-serif;padding-bottom:5px}@keyframes stp{from{transform:rotate(-12deg) scale(2.4);opacity:0}}
 .bob{animation:bob 2.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}.drive{animation:dr 1s ease-in-out infinite}@keyframes dr{50%{transform:translateY(3px)}}
 </style>
-<script src="pym.js?v=35"></script><script src="vung.js?v=35"></script><script src="mauvung.js?v=35"></script><script src="nhac.js?v=35"></script><script src="tc.js?v=35"></script><script>self.RIENG=1</script>
-<script src="bia.js?v=35"></script>
+<script src="pym.js?v=36"></script><script src="vung.js?v=36"></script><script src="mauvung.js?v=36"></script><script src="nhac.js?v=36"></script><script src="tc.js?v=36"></script><script>self.RIENG=1</script>
+<script src="bia.js?v=36"></script>
 <script>
 /* vẽ trang bìa ngay, không đợi tải phần còn lại */
 {const p=document.getElementById("panel"),w=innerWidth,h=innerHeight,t=w<h*.86;document.body.classList.add("cv");p.innerHTML=`<div id="bv">${bia(t?600:Math.max(1200,Math.round(1000*w/h)),t?Math.min(1420,Math.max(900,600*h/w)):1000)}</div><div class="bt0"><h1>Chinh phục <br>Tiếng Trung</h1><p class="hv" lang="zh">中国文化 · 古韵今风</p><p>HSK 1 đến 4, thương mại và luyện nói, học như chơi game.</p><button class="go" disabled>Đang mở…</button></div>`}
@@ -737,15 +737,15 @@ const QV=[['Xin chào, cho hỏi có hàng sẵn không?','Ít nhất phải mua
 const STEPS=['Tìm hàng','Hỏi xưởng','Trả giá','Đặt đơn','Vận chuyển','Kiểm hàng','Bán hàng'];
 const DEF={miss:{a:'少 了 五 个 。',v:'Thiếu 5 cái.'},broken:{a:'有 三 个 坏 了 。',v:'Có 3 cái bị hỏng.'},color:{a:'颜色 不 对 。',v:'Màu không đúng.'},size:{a:'尺寸 不 对 ， 太 小 了 。',v:'Sai cỡ, nhỏ quá.'},wrong:{a:'你们 发 错 货 了 。',v:'Các bạn gửi nhầm hàng rồi.'},ok:{a:'没 问题 ， 质量 很 好 。',v:'Không vấn đề, chất lượng rất tốt.'}};
 </script>
-<script src="pics.js?v=35"></script>
-<script src="map.js?v=35"></script>
-<script src="hsk.js?v=35"></script>
-<script src="vd.js?v=35"></script>
-<script src="np.js?v=35"></script>
-<script src="dd.js?v=35"></script>
-<script src="kk.js?v=35"></script><script src="th.js?v=35"></script>
-<script src="canh.js?v=35"></script>
-<script src="de.js?v=35"></script>
+<script src="pics.js?v=36"></script>
+<script src="map.js?v=36"></script>
+<script src="hsk.js?v=36"></script>
+<script src="vd.js?v=36"></script>
+<script src="np.js?v=36"></script>
+<script src="dd.js?v=36"></script>
+<script src="kk.js?v=36"></script><script src="th.js?v=36"></script>
+<script src="canh.js?v=36"></script>
+<script src="de.js?v=36"></script>
 <script>
 {
 const $=i=>document.getElementById(i),P=$('panel'),R=n=>Math.floor(Math.random()*n),pick=a=>a[R(a.length)];
@@ -1070,7 +1070,7 @@ if($('nk'))$('nk').oninput=e=>nick=e.target.value.slice(0,14);P.querySelectorAll
 /* nút HSK / Thương mại trên thanh đầu trang: đang ở đâu cũng sang đường kia được */
 function hsw(){const h=$('hs');if(!h.dataset.v){h.dataset.v=1;[['h','blue-book'],['t','delivery-truck'],['n','microphone']].forEach(([k,i])=>h.querySelector(`[data-hs=${k}] svg`).innerHTML=ICON[i]||'')}const t=view=='noi'?'n':view=='garage'?'t':view=='maker'?'h':isStrip()&&!['book','thi','rev','who','np','noi','nhac'].includes(view)?(isMe()?'h':'t'):S.last=='h'&&S.me||!S.truck?'h':'t';document.body.classList.toggle('sm',['home','garage','maker','prep','book','thi','atlas','np','rev','noi','nhac'].includes(view)&&!$('tm')&&!P.querySelector('.nv'));$('hs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.hs==t))}
 $('hs').onclick=e=>{const b=e.target.closest('[data-hs]');if(!b||b.getAttribute('aria-pressed')=='true'&&['home','garage','maker'].includes(view))return;hush();stopEx();if(run){save();S.run=run;run=null}const d=draft||dme;if(d&&d.name&&d.name.trim())nick=d.name.trim();takeRoad(b.dataset.hs)};
-function takeRoad(t){if(t=='n'){if(S.me||S.truck){save();roi(()=>noi('tu'))}else{pend=()=>{S.last='h';save();noi('tu')};maker()}return}S.last=t;if(t=='h'?S.me:S.truck){save();home()}else{pend=()=>{S.last=t;save();home()};t=='h'?maker():garage()}}
+function takeRoad(t){if(t=='n'){if(S.me||S.truck){hero=S.last=='h'&&S.me||!S.truck?'me':'truck';save();roi(()=>noi('tu'))}else{pend=()=>{S.last='h';save();noi('tu')};maker()}return}S.last=t;if(t=='h'?S.me:S.truck){save();home()}else{pend=()=>{S.last=t;save();home()};t=='h'?maker():garage()}}
 function home(){if(!S.me&&!S.truck)return frontDoor();draft=null;dme=null;pend=null;const H=S.last=='h'&&S.me||!S.truck;hero=H?'me':'truck';hud();const hr=new Date().getHours();theme=hr<5||hr>18?3:hr<10?0:hr<16?1:2;view='home';next=null;const r=run||S.run;road();const nx=S.done.findIndex(d=>!d),dn=WORDS.filter(w=>due(w.h)).length,sn=Object.keys(S.w).length;
 const G0=S.log[today()]||[0,0,0],lam=G0[1]+G0[2],sk=streak(),ci=capNay(),ac=H?nextAct(ci):null,sv=n=>`<svg viewBox="0 0 32 32" aria-hidden="true">${ICON[n]}</svg>`,DZ=['Người mới bắt đầu','Câu ngắn hằng ngày','Kể chuyện, nêu ý kiến','Công việc và đời sống','Xã hội và suy nghĩ'];
 show(`<h1 style="font-size:clamp(28px,4vw,42px)">${H?`Chào ${esc(S.me.name)}, học tiếp nào!`:`Nhập hàng cùng ${esc(S.truck.name)}`}</h1>
