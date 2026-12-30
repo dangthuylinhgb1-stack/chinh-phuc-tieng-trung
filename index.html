@@ -209,8 +209,8 @@ main.st #panel>*{max-width:980px}main.st #panel>.row:last-child{position:sticky;
 .stamp{position:absolute;right:14px;top:8px;border:5px solid #c81e2a;color:#c81e2a;border-radius:12px;padding:0 12px;transform:rotate(-12deg);font:700 34px/1.35 "Noto Sans SC",sans-serif;text-align:center;background:#fff8e1cc;animation:stp .35s}.stamp small{display:block;font:700 14px/1.3 "Be Vietnam Pro",sans-serif;padding-bottom:5px}@keyframes stp{from{transform:rotate(-12deg) scale(2.4);opacity:0}}
 .bob{animation:bob 2.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}.drive{animation:dr 1s ease-in-out infinite}@keyframes dr{50%{transform:translateY(3px)}}
 </style>
-<script src="pym.js?v=33"></script><script src="vung.js?v=33"></script><script src="mauvung.js?v=33"></script><script src="nhac.js?v=33"></script><script src="tc.js?v=33"></script><script>self.RIENG=1</script>
-<script src="bia.js?v=33"></script>
+<script src="pym.js?v=34"></script><script src="vung.js?v=34"></script><script src="mauvung.js?v=34"></script><script src="nhac.js?v=34"></script><script src="tc.js?v=34"></script><script>self.RIENG=1</script>
+<script src="bia.js?v=34"></script>
 <script>
 /* vẽ trang bìa ngay, không đợi tải phần còn lại */
 {const p=document.getElementById("panel"),w=innerWidth,h=innerHeight,t=w<h*.86;document.body.classList.add("cv");p.innerHTML=`<div id="bv">${bia(t?600:Math.max(1200,Math.round(1000*w/h)),t?Math.min(1420,Math.max(900,600*h/w)):1000)}</div><div class="bt0"><h1>Chinh phục <br>Tiếng Trung</h1><p class="hv" lang="zh">中国文化 · 古韵今风</p><p>HSK 1 đến 4, thương mại và luyện nói, học như chơi game.</p><button class="go" disabled>Đang mở…</button></div>`}
@@ -737,15 +737,15 @@ const QV=[['Xin chào, cho hỏi có hàng sẵn không?','Ít nhất phải mua
 const STEPS=['Tìm hàng','Hỏi xưởng','Trả giá','Đặt đơn','Vận chuyển','Kiểm hàng','Bán hàng'];
 const DEF={miss:{a:'少 了 五 个 。',v:'Thiếu 5 cái.'},broken:{a:'有 三 个 坏 了 。',v:'Có 3 cái bị hỏng.'},color:{a:'颜色 不 对 。',v:'Màu không đúng.'},size:{a:'尺寸 不 对 ， 太 小 了 。',v:'Sai cỡ, nhỏ quá.'},wrong:{a:'你们 发 错 货 了 。',v:'Các bạn gửi nhầm hàng rồi.'},ok:{a:'没 问题 ， 质量 很 好 。',v:'Không vấn đề, chất lượng rất tốt.'}};
 </script>
-<script src="pics.js?v=33"></script>
-<script src="map.js?v=33"></script>
-<script src="hsk.js?v=33"></script>
-<script src="vd.js?v=33"></script>
-<script src="np.js?v=33"></script>
-<script src="dd.js?v=33"></script>
-<script src="kk.js?v=33"></script><script src="th.js?v=33"></script>
-<script src="canh.js?v=33"></script>
-<script src="de.js?v=33"></script>
+<script src="pics.js?v=34"></script>
+<script src="map.js?v=34"></script>
+<script src="hsk.js?v=34"></script>
+<script src="vd.js?v=34"></script>
+<script src="np.js?v=34"></script>
+<script src="dd.js?v=34"></script>
+<script src="kk.js?v=34"></script><script src="th.js?v=34"></script>
+<script src="canh.js?v=34"></script>
+<script src="de.js?v=34"></script>
 <script>
 {
 const $=i=>document.getElementById(i),P=$('panel'),R=n=>Math.floor(Math.random()*n),pick=a=>a[R(a.length)];
