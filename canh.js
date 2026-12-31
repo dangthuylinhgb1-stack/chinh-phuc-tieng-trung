@@ -72,4 +72,4 @@ const xe=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-
 const th=(x,y,w)=>rc(x,y,w,w*.78,'#d9a566',3)+`<path d="M${x} ${y+w*.2}h${w}" ${S0}/><rect x="${x+w*.42}" y="${y}" width="${w*.16}" height="${w*.34}" fill="#f3dfb5" ${S0} stroke-width="2"/>`;
 const san=(z=0)=>r0(0,0,480,320,'#c8ebf7')+`<path d="M0 96h480v60H0z" fill="#9fb4c4"/>`+Array.from({length:32},(_,i)=>`<circle cx="${12+(i%16)*31}" cy="${110+(i>>4)*24}" r="9" fill="${['#f3c7a1','#e2574c','#ffc21a','#7b5ba6','#fff'][i%5]}" ${S0} stroke-width="2"/>`).join('')+r0(0,156,480,30,'#8fce7b')+r0(0,186,480,134,'#d9653f')+`<path d="M0 156h480M0 186h480" ${S0}/><path d="M0 226h480M0 272h480" stroke="#fff" stroke-width="4"/>`;
 C.chaybo=C.chay1;
-return(k,t='')=>`<svg class="canh" viewBox="0 0 480 320" role="img" aria-label="${t}">${C[k]?C[k]():''}</svg>`})();
+return(k,t='')=>k.startsWith('tranh-')?`<img class="canh" src="${k}.webp" alt="${t}">`:`<svg class="canh" viewBox="0 0 480 320" role="img" aria-label="${t}">${C[k]?C[k]():''}</svg>`})();
